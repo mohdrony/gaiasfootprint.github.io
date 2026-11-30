@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Builds the Gaia's Footprint map site (EN at /, DE at /de/) from catalog.py.
+Run from repo root:  python3 _build/build.py   (needs _build/world.json from worldmap.mjs)"""
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from catalog import C
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SITE = 'https://gaiasfootprint.com'
+WORLD = json.load(open(os.path.join(ROOT, '_build/world.json')))
+DIMS = json.load(open(os.path.join(ROOT, '_build/dims.json')))
+E = html.escape
+
+# Impressum: § 5 DDG needs a postal address. Fill in before going live.
+OWNER = 'Mohd Robiul Alam'
+ADDRESS = ''          # e.g. 'Musterstraße 1<br>50354 Hürth'
+EMAIL = 'rony.cml99@gmail.com'
+
+WATER = {'rivers'} ; WATER_SLUGS = {'lake-como', 'crater-lake'}
+SUB_DE = {'rhine':'Von den Alpen bis zur Nordsee','danube':'Vom Schwarzwald bis zum Schwarzen Meer','elbe':'Vom Riesengebirge bis Hamburg','weser':'Werra, Fulda und Weser','oder':'Von Mähren bis zur Ostsee','loire':'Frankreichs längster Fluss','rhone':'Vom Rhonegletscher bis zum Mittelmeer','po':'Vom Monviso bis zur Adria','colorado-river':'Der amerikanische Südwesten','columbia-river':'Der pazifische Nordwesten','mississippi':'Das Herz Nordamerikas','hudson':'Von den Adirondacks bis New York','aero':'Dänemarks Hochzeitsinsel','aero-folk':'Inselkarte im Linolschnitt-Stil','aero-wedding':'Personalisiert mit euren Namen und Datum','aero-folk-wedding':'Personalisiert mit euren Namen und Datum','koeln':'Altstadt, Deutz und der Rhein','koeln-atlas':'Straßen, Parks und der Dom','london':'City, Westminster und die Themse','london-atlas':'Bezirke, Parks und die Themse','british-isles':'Großbritannien und Irland','mount-fuji':'Fujisan und die fünf Seen, Honshu','lake-como':'Lago di Como, Bellagio, Lombardei'}
+DESERT = {'grand-canyon', 'zion', 'bryce-canyon', 'canyonlands'}
+
+COLS = [
+ ('mountains', 'Mountains and lakes', 'Berge und Seen',
+  'Alpine valleys, volcanoes and lake country, lit low so every ridge throws a shadow.',
+  'Alpentäler, Vulkane und Seenlandschaften, flach beleuchtet, damit jeder Grat Schatten wirft.'),
+ ('parks', 'US national parks', 'US-Nationalparks',
+  'Canyons, granite walls and caldera lakes from USGS elevation data. Printed in the USA.',
+  'Canyons, Granitwände und Kraterseen aus USGS-Höhendaten. Gedruckt in den USA.'),
+ ('countries', 'Countries', 'Länder',
+  'A whole country in relief on a quiet paper ground, with its neighbours left out or faded.',
+  'Ein ganzes Land im Relief auf ruhigem Papiergrund, die Nachbarländer weggelassen oder blass.'),
+ ('rivers', 'River basins in gold', 'Flusssysteme in Gold',
+  'Every stream that drains into one river, drawn in gold on a dark ground.',
+  'Jeder Bach, der in einen Fluss mündet, in Gold auf dunklem Grund.'),
+ ('cities', 'Cities', 'Städte',
+  'Streets, parks and water from OpenStreetMap, as a calm minimal plan or a detailed atlas sheet.',
+  'Straßen, Parks und Wasser aus OpenStreetMap, als ruhiger Stadtplan oder als detailliertes Atlasblatt.'),
+ ('aero', 'Ærø, the wedding island', 'Ærø, die Hochzeitsinsel',
+  'The Danish island where thousands of couples marry each year, as art prints or personalised wedding maps.',
+  'Die dänische Insel, auf der jedes Jahr Tausende Paare heiraten, als Kunstdruck oder personalisierte Hochzeitskarte.'),
+]
+COLMAP = {c[0]: c for c in COLS}
+
+T = {
+ 'en': dict(lang='en', home='/', maps='Maps', method='How they’re made', other='Deutsch', otherlang='de',
+   h1='The shape of the places you love.',
+   lede='Shaded-relief map prints made from satellite elevation data and rendered like a plaster model. {n} places, printed in Europe or the USA and sold through our Etsy shop.',
+   idx='Every dot is a print. Pick one.', idxr='Equal Earth projection, graticule every 30°',
+   prints='prints', print1='print',
+   mh='Real terrain, rendered like sculpture.',
+   m=[('Real elevation data','Each map starts from satellite and survey elevation models: Copernicus GLO-30 for Europe and Asia, USGS 3DEP for the United States. Rivers, lakes and glaciers come from OpenStreetMap and HydroRIVERS.'),
+      ('Lit like a model','The terrain is rendered in Blender with low raking light, so mountains cast real shadows. Colours follow land cover, so forests, rock and snow sit where they are.'),
+      ('Printed near you','Orders are printed on demand: European editions by Print Pigeons in Latvia, US editions by a fine-art printer in the USA. You order and pay on Etsy.')],
+   flat='These are flat art prints. The 3D look comes from the shading, not from raised paper.',
+   crumbs='All maps', buyh='Buy on Etsy', more='More from this collection',
+   room='On the wall', detail='Up close',
+   ed=dict(eu=('Print, made in Europe','Giclée print from Print Pigeons in Latvia, ships within Europe'),
+           us=('Print, made in the USA','Fine-art print, printed and shipped in the USA'),
+           dl=('Printable file','High-resolution files to print at home or at a print shop'),
+           print=('Art print','Order on Etsy')),
+   edc=dict(eu=('Personalised print, made in Europe','Add your names and date on Etsy, ships within Europe'),
+            us=('Personalised print, made in the USA','Add your names and date on Etsy, ships within the USA')),
+   view='View on Etsy', tags=dict(eu='EU print', us='US print', dl='printable', print='print'),
+   foot='© 2026 Gaia’s Footprint. Map prints sold through Etsy.', imp='Impressum', dsv='Privacy', ess='Mug & posture trainer', shop='Etsy shop',
+   data='Data', title='{t} shaded relief map print'),
+ 'de': dict(lang='de', home='/de/', maps='Karten', method='So entstehen sie', other='English', otherlang='en',
+   h1='Die Form der Orte, die du liebst.',
+   lede='Reliefkarten aus Satelliten-Höhendaten, gerendert wie ein Gipsmodell. {n} Orte, gedruckt in Europa oder den USA und verkauft über unseren Etsy-Shop.',
+   idx='Jeder Punkt ist ein Druck. Such dir einen aus.', idxr='Equal-Earth-Projektion, Gradnetz alle 30°',
+   prints='Drucke', print1='Druck',
+   mh='Echtes Gelände, gerendert wie eine Skulptur.',
+   m=[('Echte Höhendaten','Jede Karte beginnt mit Höhenmodellen aus Satelliten- und Vermessungsdaten: Copernicus GLO-30 für Europa und Asien, USGS 3DEP für die USA. Flüsse, Seen und Gletscher stammen aus OpenStreetMap und HydroRIVERS.'),
+      ('Beleuchtet wie ein Modell','Das Gelände wird in Blender mit flachem Streiflicht gerendert, damit Berge echte Schatten werfen. Die Farben folgen der Landbedeckung: Wald, Fels und Schnee liegen dort, wo sie wirklich sind.'),
+      ('Gedruckt in deiner Nähe','Gedruckt wird auf Bestellung: europäische Ausgaben bei Print Pigeons in Lettland, US-Ausgaben bei einer Kunstdruckerei in den USA. Bestellt und bezahlt wird auf Etsy.')],
+   flat='Das sind flache Kunstdrucke. Die räumliche Wirkung entsteht durch die Schattierung, nicht durch erhabenes Papier.',
+   crumbs='Alle Karten', buyh='Auf Etsy kaufen', more='Mehr aus dieser Sammlung',
+   room='An der Wand', detail='Im Detail',
+   ed=dict(eu=('Druck aus Europa','Giclée-Druck von Print Pigeons in Lettland, Versand innerhalb Europas'),
+           us=('Druck aus den USA','Kunstdruck, gedruckt und versendet in den USA'),
+           dl=('Druckdatei','Hochaufgelöste Dateien zum Selbstdrucken oder für den Copyshop'),
+           print=('Kunstdruck','Bestellung auf Etsy')),
+   edc=dict(eu=('Personalisierter Druck aus Europa','Namen und Datum auf Etsy eintragen, Versand innerhalb Europas'),
+            us=('Personalisierter Druck aus den USA','Namen und Datum auf Etsy eintragen, Versand innerhalb der USA')),
+   view='Auf Etsy ansehen', tags=dict(eu='Druck EU', us='Druck USA', dl='Datei', print='Druck'),
+   foot='© 2026 Gaia’s Footprint. Kartendrucke, verkauft über Etsy.', imp='Impressum', dsv='Datenschutz', ess='Thermobecher & Haltungstrainer', shop='Etsy-Shop',
+   data='Daten', title='{t} Reliefkarte als Kunstdruck'),
+}
+
+def M(c):
+    slug, media, col, t_en, t_de, sub, lat, lon, ed = c
+    return dict(slug=slug, col=col, t=dict(en=t_en, de=t_de), sub=sub, lat=lat, lon=lon, ed=ed)
+MAPS = [M(c) for c in C]
+
+def url(m, lang): return f"/maps/{m['slug']}/" if lang == 'en' else f"/de/karten/{m['slug']}/"
+def coord(m):
+    la, lo = m['lat'], m['lon']
+    return f"{abs(la):.2f}° {'N' if la>=0 else 'S'}, {abs(lo):.2f}° {'E' if lo>=0 else 'W'}"
+def wcls(m): return ' class="w"' if (m['col'] in WATER or m['slug'] in WATER_SLUGS) else ''
+def img(m, kind, w): return f"/assets/maps/{m['slug']}/{kind}-{w}.webp"
+
+def desc(m, lang):
+    t = m['t'][lang]; s, col = m['slug'], m['col']
+    if lang == 'en':
+        if col == 'mountains': return f"A shaded-relief portrait of {t}, built from 30-metre satellite elevation data and lit like a plaster model, so every ridge and valley reads from across the room."
+        if col == 'parks': return f"{t} National Park in shaded relief, built from USGS 3DEP elevation data and lit low from the northwest. Rivers and lakes from OpenStreetMap{'' if s in DESERT else ', land cover from ESA WorldCover'}."
+        if col == 'countries': return f"All of {t} in shaded relief on a quiet paper ground, made from Copernicus satellite elevation data."
+        if col == 'rivers': return f"Every stream that drains into the {t}, traced in gold from HydroRIVERS data on a dark ground, with the terrain in soft relief beneath."
+        if col == 'cities': return f"{m['t']['en'].replace(' city atlas','')} drawn from OpenStreetMap. " + ("A detailed atlas sheet with streets, green space, water and a legend." if 'atlas' in s else "A minimal plan: the street grid, parks and the river, nothing else.")
+        if s == 'aero': return "The whole island of Ærø in sculpted relief, with Ærøskøbing, Marstal and Søby, on turquoise water."
+        if s == 'aero-folk': return "Ærø as a two-colour folk print, with hand-cut sea rings in the style of a linocut."
+        if s == 'aero-wedding': return "The Ærø island relief with your names, wedding date and ceremony place. You add the details when you order on Etsy."
+        if s == 'aero-folk-wedding': return "The Ærø folk print in red and blue with your names, wedding date and ceremony place. You add the details when you order on Etsy."
+    else:
+        if col == 'mountains': return f"{t} als Reliefkarte, aus Satelliten-Höhendaten mit 30 Metern Auflösung und beleuchtet wie ein Gipsmodell, damit jeder Grat und jedes Tal auch aus der Entfernung lesbar ist."
+        if col == 'parks': return f"Der {t} National Park als Reliefkarte, aus USGS-3DEP-Höhendaten und flach aus Nordwesten beleuchtet. Flüsse und Seen aus OpenStreetMap{'' if s in DESERT else ', Landbedeckung aus ESA WorldCover'}."
+        if col == 'countries': return f"{t} als Ganzes im Relief auf ruhigem Papiergrund, aus Copernicus-Satelliten-Höhendaten."
+        if col == 'rivers': return f"{t}: jeder Bach des ganzen Einzugsgebiets, in Gold nachgezeichnet aus HydroRIVERS-Daten auf dunklem Grund, darunter das Gelände in sanftem Relief."
+        if col == 'cities': return f"Köln aus OpenStreetMap-Daten. ".replace('Köln', m['t']['de'].replace(' Stadtatlas','')) + ("Ein detailliertes Atlasblatt mit Straßen, Grünflächen, Wasser und Legende." if 'atlas' in s else "Ein reduzierter Stadtplan: Straßennetz, Parks und Fluss, sonst nichts.")
+        if s == 'aero': return "Die ganze Insel Ærø im modellierten Relief, mit Ærøskøbing, Marstal und Søby, auf türkisem Wasser."
+        if s == 'aero-folk': return "Ærø als zweifarbiger Folk-Druck, mit handgeschnittenen Wasserringen im Stil eines Linolschnitts."
+        if s == 'aero-wedding': return "Das Inselrelief von Ærø mit euren Namen, dem Hochzeitsdatum und dem Ort der Trauung. Die Angaben trägst du bei der Bestellung auf Etsy ein."
+        if s == 'aero-folk-wedding': return "Der Ærø-Folk-Druck in Rot und Blau mit euren Namen, dem Hochzeitsdatum und dem Ort der Trauung. Die Angaben trägst du bei der Bestellung auf Etsy ein."
+
+def credits(m):
+    col, s = m['col'], m['slug']
+    if col == 'parks': return 'USGS 3DEP elevation' + ('' if s in DESERT else ', ESA WorldCover') + ', © OpenStreetMap contributors'
+    if col == 'rivers': return 'HydroRIVERS / HydroSHEDS, Copernicus GLO-30 (ESA)'
+    if col == 'cities': return '© OpenStreetMap contributors'
+    return 'Copernicus GLO-30 (ESA), ESA WorldCover, © OpenStreetMap contributors'
+
+def head(lang, title, desc_, path, alt_path, ogimg=None, extra=''):
+    L = T[lang]
+    en, de = (path, alt_path) if lang == 'en' else (alt_path, path)
+    og = ogimg or img(MAPS[0], 'poster', 960)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc_)}">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="alternate" hreflang="en" href="{SITE}{en}">
+<link rel="alternate" hreflang="de" href="{SITE}{de}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{en}">
+<link rel="icon" href="/gaias-logo.png">
+<meta name="theme-color" content="#ECEEE8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gaia’s Footprint">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc_)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{og}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+{extra}</head>
+<body>
+<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'Zum Inhalt'}</a>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="{L['home']}">Gaia’s Footprint <span>{'map prints' if lang=='en' else 'Kartendrucke'}</span></a>
+  <nav class="nav" aria-label="{'Main' if lang=='en' else 'Hauptmenü'}">
+    <a href="{L['home']}#maps">{L['maps']}</a>
+    <a href="{L['home']}#method">{L['method']}</a>
+    <a href="https://www.etsy.com/shop/Gaiasfootprint">{L['shop']}</a>
+    <a href="{alt_path}" hreflang="{L['otherlang']}" lang="{L['otherlang']}">{L['other']}</a>
+  </nav>
+</header>
+"""
+
+def foot(lang):
+    L = T[lang]
+    return f"""<footer class="foot">
+  <span>{L['foot']}</span>
+  <nav>
+    <a href="/impressum/">{L['imp']}</a>
+    <a href="/datenschutz/">{L['dsv']}</a>
+    <a href="/essentials/">{L['ess']}</a>
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
+  </nav>
+</footer>
+</div>
+</body>
+</html>
+"""
+
+def card(m, lang):
+    L = T[lang]; w, h = DIMS[m['slug']]
+    th = round(480 * h / w)
+    tags = ', '.join(L['tags'][k] for k in ('eu','us','dl','print') if k in m['ed'])
+    return f"""<a class="card" href="{url(m, lang)}">
+  <div class="frame"><img src="{img(m,'poster',480)}" srcset="{img(m,'poster',480)} 480w, {img(m,'poster',960)} 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="{th}" alt="{E(m['t'][lang])} {'map print' if lang=='en' else 'Kartendruck'}" loading="lazy" decoding="async"></div>
+  <h3{wcls(m)}>{E(m['t'][lang])}</h3>
+  <div class="meta"><span>{coord(m)}</span><span>{tags}</span></div>
+</a>"""
+
+def worldsvg(lang):
+    W, H = WORLD['W'], WORLD['H']
+    pts = []
+    for p in WORLD['pts']:
+        m = next(x for x in MAPS if x['slug'] == p['slug'])
+        t = m['t'][lang]
+        pts.append(f'<a class="pt" href="{url(m, lang)}" data-t="{E(t)}" data-c="{coord(m)}" aria-label="{E(t)}"><circle cx="{p["x"]}" cy="{p["y"]}" r="4.6"/></a>')
+    return f"""<svg viewBox="0 0 {W} {H}" role="group" aria-label="{'Locator map of all prints' if lang=='en' else 'Übersichtskarte aller Drucke'}">
+<path class="grat" d="{WORLD['grat']}"/>
+<path class="land" d="{WORLD['land']}"/>
+{''.join(pts)}
+</svg><div class="tip" aria-hidden="true"></div>"""
+
+TIPJS = """<script>
+(()=>{const b=document.querySelector('.index');if(!b)return;const tip=b.querySelector('.tip');
+function show(a){const r=a.querySelector('circle').getBoundingClientRect(),o=b.getBoundingClientRect();
+tip.innerHTML=a.dataset.t+'<small>'+a.dataset.c+'</small>';tip.style.left=(r.left+r.width/2-o.left)+'px';tip.style.top=(r.top-o.top)+'px';tip.classList.add('show');a.classList.add('on')}
+function hide(a){tip.classList.remove('show');a.classList.remove('on')}
+b.querySelectorAll('.pt').forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('mouseleave',()=>hide(a));a.addEventListener('focus',()=>show(a));a.addEventListener('blur',()=>hide(a))});})();
+</script>"""
+
+def home(lang):
+    L = T[lang]; other = T[L['otherlang']]['home']
+    n = len(MAPS)
+    title = "Gaia’s Footprint · Shaded relief map prints" if lang == 'en' else "Gaia’s Footprint · Reliefkarten als Kunstdruck"
+    d = L['lede'].format(n=n)
+    out = [head(lang, title, d, L['home'], other)]
+    out.append(f"""<main id="main">
+<section class="hero">
+  <h1>{L['h1']}</h1>
+  <p>{d}</p>
+  <figure class="index" style="margin-left:0;margin-right:0">{worldsvg(lang)}
+    <figcaption class="index-note"><span>{L['idx']}</span><span>{L['idxr']}</span></figcaption>
+  </figure>
+</section>
+<nav class="legend" id="maps" aria-label="{'Collections' if lang=='en' else 'Sammlungen'}">""")
+    for key, en, de, _, _ in COLS:
+        k = sum(1 for m in MAPS if m['col'] == key)
+        out.append(f'<a href="#{key}"><b>{en if lang=="en" else de}</b><span>{k} {L["prints"] if k!=1 else L["print1"]}</span></a>')
+    out.append('</nav>')
+    for key, en, de, den, dde in COLS:
+        out.append(f"""<section class="col" id="{key}" aria-labelledby="h-{key}">
+  <div class="col-head"><h2 id="h-{key}">{en if lang=='en' else de}</h2><p>{den if lang=='en' else dde}</p></div>
+  <div class="grid">""")
+        out += [card(m, lang) for m in MAPS if m['col'] == key]
+        out.append('</div></section>')
+    out.append(f"""<section class="method" id="method" aria-labelledby="h-method">
+  <h2 id="h-method">{L['mh']}</h2>
+  <div class="cols">""")
+    for h, p in L['m']:
+        out.append(f'<div><h3>{h}</h3><p>{p}</p></div>')
+    out.append(f"""</div>
+  <p class="flat">{L['flat']}</p>
+</section>
+</main>
+{TIPJS}""")
+    out.append(foot(lang))
+    return ''.join(out)
+
+def mappage(m, lang):
+    L = T[lang]; t = m['t'][lang]; s = m['slug']
+    colname = COLMAP[m['col']][1 if lang == 'en' else 2]
+    d = desc(m, lang)
+    title = f"{L['title'].format(t=t)} | Gaia’s Footprint"
+    w, h = DIMS[s]
+    ld = {"@context": "https://schema.org", "@type": "VisualArtwork", "name": t, "description": d,
+          "image": SITE + img(m, 'poster', 1500), "artform": "Print", "artMedium": "Giclée print",
+          "creator": {"@type": "Organization", "name": "Gaia’s Footprint", "url": SITE + "/"},
+          "url": SITE + url(m, lang)}
+    out = [head(lang, title, d, url(m, lang), url(m, L['otherlang']), img(m, 'poster', 960),
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')]
+    out.append(f"""<main id="main">
+<p class="crumbs"><a href="{L['home']}#{m['col']}">{colname}</a></p>
+<div class="sheet">
+  <div class="plate"><img src="{img(m,'poster',960)}" srcset="{img(m,'poster',960)} 960w, {img(m,'poster',1500)} 1500w" sizes="(max-width:860px) 92vw, 50vw" width="960" height="{round(960*h/w)}" alt="{E(t)} {'map print' if lang=='en' else 'Kartendruck'}"></div>
+  <div class="about">
+    <h1{wcls(m)}>{E(t)}</h1>
+    <p class="sub">{E(SUB_DE.get(s, m['sub']) if lang=='de' else m['sub'])}</p>
+    <p class="coord">{coord(m)}</p>
+    <p class="desc">{E(d)}</p>
+    <ul class="buy" aria-label="{L['buyh']}">""")
+    custom = m['ed'].get('custom')
+    for k in ('eu', 'us', 'dl', 'print'):
+        if k not in m['ed']: continue
+        lab, sm = (L['edc'] if custom and k in ('eu','us') else L['ed'])[k]
+        out.append(f'<li><a href="https://www.etsy.com/listing/{m["ed"][k]}"><b>{lab}</b><small>{sm}</small><span class="go">{L["view"]}</span></a></li>')
+    out.append(f"""</ul>
+    <p class="note">{L['flat']}</p>
+    <p class="data">{L['data']}: {credits(m)}</p>
+  </div>
+</div>
+<div class="views">
+  <figure><img src="{img(m,'room',1400)}" alt="{E(t)} {'print framed on a wall' if lang=='en' else 'Druck gerahmt an der Wand'}" loading="lazy" decoding="async"><figcaption>{L['room']}</figcaption></figure>
+  <figure><img src="{img(m,'detail',1200)}" alt="{E(t)} {'detail' if lang=='en' else 'Ausschnitt'}" loading="lazy" decoding="async"><figcaption>{L['detail']}</figcaption></figure>
+</div>
+<section class="more"><h2>{L['more']}</h2><div class="grid">""")
+    sib = [x for x in MAPS if x['col'] == m['col'] and x['slug'] != s][:4]
+    out += [card(x, lang) for x in sib]
+    out.append('</div></section></main>')
+    out.append(foot(lang))
+    return ''.join(out)
+
+def textpage(lang, path, alt, title, body):
+    return head(lang, f"{title} | Gaia’s Footprint", title, path, alt) + f'<main id="main" class="text"><h1>{title}</h1>{body}</main>' + foot(lang)
+
+def impressum():
+    addr = ADDRESS or '<!-- ADDRESS MISSING: postal address required by § 5 DDG -->'
+    body = f"""<h2>Angaben gemäß § 5 DDG</h2>
+<p>{OWNER}<br>Gaia’s Footprint (Einzelunternehmen)<br>{addr}</p>
+<h2>Kontakt</h2><p>E-Mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h2>Verkauf</h2><p>Diese Website stellt unsere Kartendrucke vor. Bestellungen, Zahlungen, Versand und Widerruf laufen über Etsy (etsy.com/shop/Gaiasfootprint); dort gelten die Angaben des jeweiligen Angebots. Thermobecher und Haltungstrainer werden über Amazon.de verkauft.</p>
+<h2>Kartendaten</h2><p>Enthält modifizierte Copernicus-Daten (ESA), USGS-3DEP-Daten, ESA WorldCover, HydroSHEDS/HydroRIVERS sowie Daten © OpenStreetMap-Mitwirkende (ODbL).</p>"""
+    return textpage('de', '/impressum/', '/impressum/', 'Impressum', body)
+
+def datenschutz():
+    body = f"""<h2>Verantwortlicher</h2><p>{OWNER}, Gaia’s Footprint, E-Mail: <a href="mailto:{EMAIL}">{EMAIL}</a>{(', ' + ADDRESS.replace('<br>', ', ')) if ADDRESS else ''}</p>
+<h2>Hosting</h2><p>Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt und angefragte Seite, um die Website auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Details: GitHub Privacy Statement.</p>
+<h2>Keine Cookies, kein Tracking</h2><p>Die Kartenseiten setzen keine Cookies und verwenden keine Analyse- oder Werbedienste. Die Schriften werden von dieser Domain geladen, nicht von Drittanbietern.</p>
+<h2>Links zu Etsy und Amazon</h2><p>Wenn du einem Link zu Etsy oder Amazon folgst, gelten dort die Datenschutzbestimmungen des jeweiligen Anbieters. Erst ab diesem Klick werden Daten an diese Anbieter übertragen.</p>
+<h2>E-Mail</h2><p>Wenn du uns per E-Mail schreibst, verwenden wir deine Angaben nur zur Bearbeitung deiner Anfrage.</p>
+<h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>"""
+    return textpage('de', '/datenschutz/', '/datenschutz/', 'Datenschutzerklärung', body)
+
+def write(path, s):
+    p = os.path.join(ROOT, path.lstrip('/'))
+    if p.endswith('/'): p += 'index.html'
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w').write(s)
+
+def main():
+    for lang in ('en', 'de'):
+        write(T[lang]['home'], home(lang))
+        for m in MAPS: write(url(m, lang), mappage(m, lang))
+    write('/impressum/', impressum()); write('/datenschutz/', datenschutz())
+    urls = ['/', '/de/'] + [url(m, l) for m in MAPS for l in ('en', 'de')] + ['/essentials/', '/impressum/', '/datenschutz/', '/merchant-tools.html']
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n'
+    write('/sitemap.xml', sm)
+    if not ADDRESS: print('WARNING: Impressum has no postal address yet')
+    print(f'built {len(MAPS)} maps x 2 languages')
+
+if __name__ == '__main__': main()
