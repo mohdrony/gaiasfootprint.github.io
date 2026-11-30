@@ -10,24 +10,31 @@
 <link rel="alternate" hreflang="de" href="https://gaiasfootprint.com/de/wunsch/">
 <link rel="alternate" hreflang="x-default" href="https://gaiasfootprint.com/wish/">
 <link rel="icon" href="/gaias-logo.png">
-<meta name="theme-color" content="#ECEEE8">
+<meta name="theme-color" content="#FAFAF6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gaia’s Footprint">
 <meta property="og:title" content="Wish for a map | Gaia’s Footprint">
 <meta property="og:description" content="Tell us a mountain, island, river, city or park you love. Every wish is read, and the places asked for most often become the next prints. You can also use this form for any other question.">
 <meta property="og:url" content="https://gaiasfootprint.com/wish/">
 <meta property="og:image" content="https://gaiasfootprint.com/assets/maps/zermatt/poster-960.webp">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body data-era="fantasy">
 <a class="skip" href="#main">Skip to content</a>
+<aside class="instr" aria-hidden="true">
+  <span class="era">Uncharted</span>
+  <div class="scale"><i style="top:100%"></i><i style="top:80%"></i><i style="top:60%"></i><i style="top:40%"></i><i style="top:20%"></i><i style="top:0%"></i><em style="top:100%"></em></div>
+  <div class="alt"><b>?</b><small>height unknown</small></div>
+  <span class="place">Terra incognita</span>
+</aside>
 <div class="offer" hidden><div class="wrap"><a href="https://www.etsy.com/shop/Gaiasfootprint"></a></div></div>
 <div class="wrap">
-<header class="top">
-  <a class="mark" href="/"><img src="/assets/logo-ink.png" width="107" height="52" alt="Gaia’s Footprint"><span>map prints</span></a>
+<header class="collar">
+  <a class="mark" href="/"><img src="/assets/logo-ink.png" width="104" height="50" alt="Gaia’s Footprint"><span>Map prints</span></a>
   <nav class="nav" aria-label="Main">
     <a href="/#maps">Series</a>
     <a href="/#method">How they’re made</a>
@@ -37,7 +44,8 @@
   </nav>
   <div class="region" role="group" aria-label="Shipping to"><span>Shipping to</span><button type="button" data-r="eu" aria-pressed="false">Europe</button><button type="button" data-r="us" aria-pressed="false">USA</button></div>
 </header>
-<main id="main" class="text wish">
+</div>
+<main id="main" class="wrap"><div class="text wish"><figure class="wishmap"><img src="/assets/old/marina-monsters.webp" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><figcaption>Detail: <a href="https://commons.wikimedia.org/wiki/File:Carta_Marina.jpeg">Olaus Magnus, Carta Marina, 1539: the sea monsters of the North Atlantic</a>. Public domain, via Wikimedia Commons.</figcaption></figure>
 <h1>Which place should we map next?</h1><p class="lede">Tell us a mountain, island, river, city or park you love. Every wish is read, and the places asked for most often become the next prints. You can also use this form for any other question.</p>
 <form id="wish" data-subj="Map wish" data-subjq="Question" novalidate>
   <fieldset><legend>What is it about?</legend><label class="opt"><input type="radio" name="kind" value="wish" checked> A map wish</label><label class="opt"><input type="radio" name="kind" value="question"> A question about an order or a print</label></fieldset>
@@ -50,7 +58,7 @@
   <p class="hint">This opens your email app with the message filled in. Nothing is sent until you press send there.</p>
   <div class="done" hidden><p>Your email app should have opened. If it didn’t, copy the text below into an email to us:</p><pre></pre></div>
 </form>
-</main><footer class="foot">
+</div></main><div class="wrap"><footer class="foot">
   <span>© 2026 Gaia’s Footprint. Map prints sold through Etsy.</span>
   <nav>
     <a href="/impressum/">Impressum</a>
@@ -58,7 +66,6 @@
     <a href="/essentials/">Mug & posture trainer</a>
     <a href="/wish/">Contact</a>
   </nav>
-</footer>
-</div>
+</footer></div>
 </body>
 </html>

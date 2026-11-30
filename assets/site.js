@@ -44,6 +44,24 @@ if(f){
     location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
   });
 }
+
+/* margin instrument: era, altitude and place follow the section in view */
+const rail=document.querySelector('.instr');
+if(rail&&'IntersectionObserver' in window){
+  const eraEl=rail.querySelector('.era'),num=rail.querySelector('.alt b'),unit=rail.querySelector('.alt small'),plc=rail.querySelector('.place'),mk=rail.querySelector('.scale em');
+  const unitTxt=unit.textContent, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=parseFloat(num.textContent.replace(/\s/g,''))||0, raf=0;
+  const fmt=v=>Math.round(v).toLocaleString('fr-FR').replace(/ | /g,' ');
+  function tween(to){cancelAnimationFrame(raf);const from=cur,t0=performance.now(),d=reduce?0:1100;
+    const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(2,-10*k);cur=from+(to-from)*(k>=1?1:e);num.textContent=fmt(cur);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+  const secs=[...document.querySelectorAll('[data-eraname]')];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const s=en.target;
+    document.body.dataset.era=s.dataset.era;eraEl.textContent=s.dataset.eraname;plc.textContent=s.dataset.place;
+    if(s.dataset.alt===''){num.textContent='?';unit.textContent=document.documentElement.lang==='de'?'Höhe unbekannt':'height unknown';mk.style.top='50%'}
+    else{const a=+s.dataset.alt;unit.textContent=unitTxt;tween(a);mk.style.top=(100-a/5000*100)+'%'}})},{rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(s=>io.observe(s));
+}
+
 /* locator map tooltips */
 const box=document.querySelector('.index');
 if(box){const tip=box.querySelector('.tip');
