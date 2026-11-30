@@ -20,18 +20,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="offer" hidden><div class="wrap"><a href="https://www.etsy.com/shop/Gaiasfootprint"></a></div></div>
 <div class="wrap">
 <header class="top">
   <a class="mark" href="/">Gaia’s Footprint <span>map prints</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="/#maps">Maps</a>
+    <a href="/#maps">Series</a>
     <a href="/#method">How they’re made</a>
     <a href="https://www.etsy.com/shop/Gaiasfootprint">Etsy shop</a>
     <a href="/de/" hreflang="de" lang="de">Deutsch</a>
   </nav>
+  <div class="region" role="group" aria-label="Shipping to"><span>Shipping to</span><button type="button" data-r="eu" aria-pressed="false">Europe</button><button type="button" data-r="us" aria-pressed="false">USA</button></div>
 </header>
 <main id="main">
 <section class="hero">
@@ -45,211 +48,187 @@
     <figcaption class="index-note"><span>Every dot is a print. Pick one.</span><span>Equal Earth projection, graticule every 30°</span></figcaption>
   </figure>
 </section>
-<nav class="legend" id="maps" aria-label="Collections"><a href="#mountains"><b>Mountains and lakes</b><span>5 prints</span></a><a href="#parks"><b>US national parks</b><span>11 prints</span></a><a href="#countries"><b>Countries</b><span>7 prints</span></a><a href="#rivers"><b>River basins in gold</b><span>14 prints</span></a><a href="#cities"><b>Cities</b><span>4 prints</span></a><a href="#aero"><b>Ærø, the wedding island</b><span>4 prints</span></a></nav><section class="col" id="mountains" aria-labelledby="h-mountains">
-  <div class="col-head"><h2 id="h-mountains">Mountains and lakes</h2><p>Alpine valleys, volcanoes and lake country, lit low so every ridge throws a shadow.</p></div>
-  <div class="grid"><a class="card" href="/maps/zermatt/">
+<nav class="legend" id="maps" aria-label="Series"><a href="#mountains"><b>Mountains and lakes</b><span>5 prints</span></a><a href="#parks"><b>US national parks</b><span>11 prints</span></a><a href="#countries"><b>Countries</b><span>7 prints</span></a><a href="#rivers"><b>River basins in gold</b><span>14 prints</span></a><a href="#cities"><b>Cities</b><span>4 prints</span></a><a href="#aero"><b>Ærø, the wedding island</b><span>4 prints</span></a><a href="#printables"><b>Printable files</b><span>15 prints</span></a></nav><section class="series" id="mountains" aria-labelledby="h-mountains">
+  <a class="series-plate" href="/series/mountains/">
+    <img src="/assets/maps/dolomites/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-mountains"><a href="/series/mountains/">Mountains and lakes</a></h2>
+    <p>Alpine valleys, volcanoes and lake country, lit low so every ridge throws a shadow.</p>
+    <a class="seeall" href="/series/mountains/">See all 5 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/zermatt/" data-eds="eu us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/zermatt/poster-480.webp" srcset="/assets/maps/zermatt/poster-480.webp 480w, /assets/maps/zermatt/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Zermatt map print" loading="lazy" decoding="async"></div>
   <h3>Zermatt</h3>
-  <div class="meta"><span>45.99° N, 7.76° E</span><span>EU print, US print, printable</span></div>
-</a><a class="card" href="/maps/dolomites/">
+  <div class="meta"><span>45.99° N, 7.76° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/dolomites/" data-eds="eu us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/dolomites/poster-480.webp" srcset="/assets/maps/dolomites/poster-480.webp 480w, /assets/maps/dolomites/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Dolomites map print" loading="lazy" decoding="async"></div>
   <h3>Dolomites</h3>
-  <div class="meta"><span>46.52° N, 11.80° E</span><span>EU print, US print, printable</span></div>
-</a><a class="card" href="/maps/lake-como/">
+  <div class="meta"><span>46.52° N, 11.80° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/lake-como/" data-eds="eu us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/lake-como/poster-480.webp" srcset="/assets/maps/lake-como/poster-480.webp 480w, /assets/maps/lake-como/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Lake Como map print" loading="lazy" decoding="async"></div>
   <h3 class="w">Lake Como</h3>
-  <div class="meta"><span>45.98° N, 9.26° E</span><span>EU print, US print, printable</span></div>
-</a><a class="card" href="/maps/mosel/">
+  <div class="meta"><span>45.98° N, 9.26° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/mosel/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/mosel/poster-480.webp" srcset="/assets/maps/mosel/poster-480.webp 480w, /assets/maps/mosel/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Mosel Valley map print" loading="lazy" decoding="async"></div>
   <h3>Mosel Valley</h3>
-  <div class="meta"><span>50.02° N, 7.10° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/mount-fuji/">
-  <div class="frame"><img src="/assets/maps/mount-fuji/poster-480.webp" srcset="/assets/maps/mount-fuji/poster-480.webp 480w, /assets/maps/mount-fuji/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Mount Fuji map print" loading="lazy" decoding="async"></div>
-  <h3>Mount Fuji</h3>
-  <div class="meta"><span>35.42° N, 138.74° E</span><span>EU print, US print</span></div>
-</a></div></section><section class="col" id="parks" aria-labelledby="h-parks">
-  <div class="col-head"><h2 id="h-parks">US national parks</h2><p>Canyons, granite walls and caldera lakes from USGS elevation data. Printed in the USA.</p></div>
-  <div class="grid"><a class="card" href="/maps/grand-canyon/">
+  <div class="meta"><span>50.02° N, 7.10° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a></div></section><section class="series flip" id="parks" aria-labelledby="h-parks">
+  <a class="series-plate" href="/series/parks/">
+    <img src="/assets/maps/grand-canyon/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-parks"><a href="/series/parks/">US national parks</a></h2>
+    <p>Canyons, granite walls and caldera lakes from USGS elevation data. Printed in the USA.</p>
+    <a class="seeall" href="/series/parks/">See all 11 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/grand-canyon/" data-eds="us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/grand-canyon/poster-480.webp" srcset="/assets/maps/grand-canyon/poster-480.webp 480w, /assets/maps/grand-canyon/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Grand Canyon map print" loading="lazy" decoding="async"></div>
   <h3>Grand Canyon</h3>
-  <div class="meta"><span>36.17° N, 112.10° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/yosemite/">
+  <div class="meta"><span>36.17° N, 112.10° W</span><span class="eds"><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/yosemite/" data-eds="us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/yosemite/poster-480.webp" srcset="/assets/maps/yosemite/poster-480.webp 480w, /assets/maps/yosemite/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Yosemite map print" loading="lazy" decoding="async"></div>
   <h3>Yosemite</h3>
-  <div class="meta"><span>37.74° N, 119.57° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/zion/">
+  <div class="meta"><span>37.74° N, 119.57° W</span><span class="eds"><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/zion/" data-eds="us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/zion/poster-480.webp" srcset="/assets/maps/zion/poster-480.webp 480w, /assets/maps/zion/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Zion map print" loading="lazy" decoding="async"></div>
   <h3>Zion</h3>
-  <div class="meta"><span>37.24° N, 112.96° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/grand-teton/">
+  <div class="meta"><span>37.24° N, 112.96° W</span><span class="eds"><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/grand-teton/" data-eds="us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/grand-teton/poster-480.webp" srcset="/assets/maps/grand-teton/poster-480.webp 480w, /assets/maps/grand-teton/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Grand Teton map print" loading="lazy" decoding="async"></div>
   <h3>Grand Teton</h3>
-  <div class="meta"><span>43.76° N, 110.79° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/crater-lake/">
-  <div class="frame"><img src="/assets/maps/crater-lake/poster-480.webp" srcset="/assets/maps/crater-lake/poster-480.webp 480w, /assets/maps/crater-lake/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Crater Lake map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Crater Lake</h3>
-  <div class="meta"><span>42.94° N, 122.11° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/rocky-mountain/">
-  <div class="frame"><img src="/assets/maps/rocky-mountain/poster-480.webp" srcset="/assets/maps/rocky-mountain/poster-480.webp 480w, /assets/maps/rocky-mountain/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Rocky Mountain map print" loading="lazy" decoding="async"></div>
-  <h3>Rocky Mountain</h3>
-  <div class="meta"><span>40.33° N, 105.68° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/glacier/">
-  <div class="frame"><img src="/assets/maps/glacier/poster-480.webp" srcset="/assets/maps/glacier/poster-480.webp 480w, /assets/maps/glacier/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Glacier map print" loading="lazy" decoding="async"></div>
-  <h3>Glacier</h3>
-  <div class="meta"><span>48.70° N, 113.75° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/mount-rainier/">
-  <div class="frame"><img src="/assets/maps/mount-rainier/poster-480.webp" srcset="/assets/maps/mount-rainier/poster-480.webp 480w, /assets/maps/mount-rainier/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Mount Rainier map print" loading="lazy" decoding="async"></div>
-  <h3>Mount Rainier</h3>
-  <div class="meta"><span>46.85° N, 121.76° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/canyonlands/">
-  <div class="frame"><img src="/assets/maps/canyonlands/poster-480.webp" srcset="/assets/maps/canyonlands/poster-480.webp 480w, /assets/maps/canyonlands/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Canyonlands map print" loading="lazy" decoding="async"></div>
-  <h3>Canyonlands</h3>
-  <div class="meta"><span>38.30° N, 109.90° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/bryce-canyon/">
-  <div class="frame"><img src="/assets/maps/bryce-canyon/poster-480.webp" srcset="/assets/maps/bryce-canyon/poster-480.webp 480w, /assets/maps/bryce-canyon/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Bryce Canyon map print" loading="lazy" decoding="async"></div>
-  <h3>Bryce Canyon</h3>
-  <div class="meta"><span>37.62° N, 112.17° W</span><span>US print, printable</span></div>
-</a><a class="card" href="/maps/yellowstone/">
-  <div class="frame"><img src="/assets/maps/yellowstone/poster-480.webp" srcset="/assets/maps/yellowstone/poster-480.webp 480w, /assets/maps/yellowstone/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Yellowstone map print" loading="lazy" decoding="async"></div>
-  <h3>Yellowstone</h3>
-  <div class="meta"><span>44.52° N, 110.48° W</span><span>US print, printable</span></div>
-</a></div></section><section class="col" id="countries" aria-labelledby="h-countries">
-  <div class="col-head"><h2 id="h-countries">Countries</h2><p>A whole country in relief on a quiet paper ground, with its neighbours left out or faded.</p></div>
-  <div class="grid"><a class="card" href="/maps/switzerland/">
+  <div class="meta"><span>43.76° N, 110.79° W</span><span class="eds"><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a></div></section><section class="series" id="countries" aria-labelledby="h-countries">
+  <a class="series-plate" href="/series/countries/">
+    <img src="/assets/maps/iceland/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-countries"><a href="/series/countries/">Countries</a></h2>
+    <p>A whole country in relief on a quiet paper ground, with its neighbours left out or faded.</p>
+    <a class="seeall" href="/series/countries/">See all 7 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/switzerland/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/switzerland/poster-480.webp" srcset="/assets/maps/switzerland/poster-480.webp 480w, /assets/maps/switzerland/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Switzerland map print" loading="lazy" decoding="async"></div>
   <h3>Switzerland</h3>
-  <div class="meta"><span>46.80° N, 8.23° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/italy/">
+  <div class="meta"><span>46.80° N, 8.23° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/italy/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/italy/poster-480.webp" srcset="/assets/maps/italy/poster-480.webp 480w, /assets/maps/italy/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Italy map print" loading="lazy" decoding="async"></div>
   <h3>Italy</h3>
-  <div class="meta"><span>41.90° N, 12.60° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/iceland/">
+  <div class="meta"><span>41.90° N, 12.60° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/iceland/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/iceland/poster-480.webp" srcset="/assets/maps/iceland/poster-480.webp 480w, /assets/maps/iceland/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Iceland map print" loading="lazy" decoding="async"></div>
   <h3>Iceland</h3>
-  <div class="meta"><span>64.95° N, 19.00° W</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/new-zealand/">
+  <div class="meta"><span>64.95° N, 19.00° W</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/new-zealand/" data-eds="eu us dl" data-scope="">
   <div class="frame"><img src="/assets/maps/new-zealand/poster-480.webp" srcset="/assets/maps/new-zealand/poster-480.webp 480w, /assets/maps/new-zealand/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="New Zealand map print" loading="lazy" decoding="async"></div>
   <h3>New Zealand</h3>
-  <div class="meta"><span>41.00° S, 173.40° E</span><span>EU print, US print, printable</span></div>
-</a><a class="card" href="/maps/japan/">
-  <div class="frame"><img src="/assets/maps/japan/poster-480.webp" srcset="/assets/maps/japan/poster-480.webp 480w, /assets/maps/japan/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Japan map print" loading="lazy" decoding="async"></div>
-  <h3>Japan</h3>
-  <div class="meta"><span>37.00° N, 137.00° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/germany/">
-  <div class="frame"><img src="/assets/maps/germany/poster-480.webp" srcset="/assets/maps/germany/poster-480.webp 480w, /assets/maps/germany/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Germany map print" loading="lazy" decoding="async"></div>
-  <h3>Germany</h3>
-  <div class="meta"><span>51.15° N, 10.45° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/british-isles/">
-  <div class="frame"><img src="/assets/maps/british-isles/poster-480.webp" srcset="/assets/maps/british-isles/poster-480.webp 480w, /assets/maps/british-isles/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="British Isles map print" loading="lazy" decoding="async"></div>
-  <h3>British Isles</h3>
-  <div class="meta"><span>55.36° N, 3.60° W</span><span>EU print, US print</span></div>
-</a></div></section><section class="col" id="rivers" aria-labelledby="h-rivers">
-  <div class="col-head"><h2 id="h-rivers">River basins in gold</h2><p>Every stream that drains into one river, drawn in gold on a dark ground.</p></div>
-  <div class="grid"><a class="card" href="/maps/rhine/">
+  <div class="meta"><span>41.00° S, 173.40° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a></div></section><section class="series flip" id="rivers" aria-labelledby="h-rivers">
+  <a class="series-plate" href="/series/rivers/">
+    <img src="/assets/maps/rhine/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-rivers"><a href="/series/rivers/">River basins in gold</a></h2>
+    <p>Every stream that drains into one river, drawn in gold on a dark ground.</p>
+    <a class="seeall" href="/series/rivers/">See all 14 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/rhine/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/rhine/poster-480.webp" srcset="/assets/maps/rhine/poster-480.webp 480w, /assets/maps/rhine/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Rhine map print" loading="lazy" decoding="async"></div>
   <h3 class="w">Rhine</h3>
-  <div class="meta"><span>50.00° N, 7.60° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/danube/">
+  <div class="meta"><span>50.00° N, 7.60° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/danube/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/danube/poster-480.webp" srcset="/assets/maps/danube/poster-480.webp 480w, /assets/maps/danube/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="339" alt="Danube map print" loading="lazy" decoding="async"></div>
   <h3 class="w">Danube</h3>
-  <div class="meta"><span>46.50° N, 19.00° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/elbe/">
+  <div class="meta"><span>46.50° N, 19.00° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/elbe/" data-eds="eu" data-scope="">
   <div class="frame"><img src="/assets/maps/elbe/poster-480.webp" srcset="/assets/maps/elbe/poster-480.webp 480w, /assets/maps/elbe/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Elbe map print" loading="lazy" decoding="async"></div>
   <h3 class="w">Elbe</h3>
-  <div class="meta"><span>52.00° N, 11.70° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/weser/">
+  <div class="meta"><span>52.00° N, 11.70° E</span><span class="eds"><i data-ed="eu">EU print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/weser/" data-eds="eu" data-scope="">
   <div class="frame"><img src="/assets/maps/weser/poster-480.webp" srcset="/assets/maps/weser/poster-480.webp 480w, /assets/maps/weser/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Weser map print" loading="lazy" decoding="async"></div>
   <h3 class="w">Weser</h3>
-  <div class="meta"><span>52.00° N, 9.30° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/oder/">
-  <div class="frame"><img src="/assets/maps/oder/poster-480.webp" srcset="/assets/maps/oder/poster-480.webp 480w, /assets/maps/oder/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Oder map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Oder</h3>
-  <div class="meta"><span>52.00° N, 15.80° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/neckar/">
-  <div class="frame"><img src="/assets/maps/neckar/poster-480.webp" srcset="/assets/maps/neckar/poster-480.webp 480w, /assets/maps/neckar/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Neckar map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Neckar</h3>
-  <div class="meta"><span>48.80° N, 9.20° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/loire/">
-  <div class="frame"><img src="/assets/maps/loire/poster-480.webp" srcset="/assets/maps/loire/poster-480.webp 480w, /assets/maps/loire/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="339" alt="Loire map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Loire</h3>
-  <div class="meta"><span>47.40° N, 1.50° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/rhone/">
-  <div class="frame"><img src="/assets/maps/rhone/poster-480.webp" srcset="/assets/maps/rhone/poster-480.webp 480w, /assets/maps/rhone/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="679" alt="Rhône map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Rhône</h3>
-  <div class="meta"><span>45.20° N, 5.00° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/po/">
-  <div class="frame"><img src="/assets/maps/po/poster-480.webp" srcset="/assets/maps/po/poster-480.webp 480w, /assets/maps/po/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="339" alt="Po map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Po</h3>
-  <div class="meta"><span>45.00° N, 10.00° E</span><span>EU print</span></div>
-</a><a class="card" href="/maps/colorado-river/">
-  <div class="frame"><img src="/assets/maps/colorado-river/poster-480.webp" srcset="/assets/maps/colorado-river/poster-480.webp 480w, /assets/maps/colorado-river/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Colorado River map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Colorado River</h3>
-  <div class="meta"><span>37.50° N, 110.50° W</span><span>US print</span></div>
-</a><a class="card" href="/maps/columbia-river/">
-  <div class="frame"><img src="/assets/maps/columbia-river/poster-480.webp" srcset="/assets/maps/columbia-river/poster-480.webp 480w, /assets/maps/columbia-river/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Columbia River map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Columbia River</h3>
-  <div class="meta"><span>46.50° N, 118.00° W</span><span>US print</span></div>
-</a><a class="card" href="/maps/mississippi/">
-  <div class="frame"><img src="/assets/maps/mississippi/poster-480.webp" srcset="/assets/maps/mississippi/poster-480.webp 480w, /assets/maps/mississippi/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="320" alt="Mississippi map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Mississippi</h3>
-  <div class="meta"><span>38.50° N, 92.00° W</span><span>US print</span></div>
-</a><a class="card" href="/maps/hudson/">
-  <div class="frame"><img src="/assets/maps/hudson/poster-480.webp" srcset="/assets/maps/hudson/poster-480.webp 480w, /assets/maps/hudson/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Hudson map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Hudson</h3>
-  <div class="meta"><span>42.50° N, 73.90° W</span><span>US print</span></div>
-</a><a class="card" href="/maps/rio-grande/">
-  <div class="frame"><img src="/assets/maps/rio-grande/poster-480.webp" srcset="/assets/maps/rio-grande/poster-480.webp 480w, /assets/maps/rio-grande/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Rio Grande map print" loading="lazy" decoding="async"></div>
-  <h3 class="w">Rio Grande</h3>
-  <div class="meta"><span>31.00° N, 104.50° W</span><span>US print</span></div>
-</a></div></section><section class="col" id="cities" aria-labelledby="h-cities">
-  <div class="col-head"><h2 id="h-cities">Cities</h2><p>Streets, parks and water from OpenStreetMap, as a calm minimal plan or a detailed atlas sheet.</p></div>
-  <div class="grid"><a class="card" href="/maps/koeln/">
+  <div class="meta"><span>52.00° N, 9.30° E</span><span class="eds"><i data-ed="eu">EU print</i></span><span class="sale"></span></div>
+</a></div></section><section class="series" id="cities" aria-labelledby="h-cities">
+  <a class="series-plate" href="/series/cities/">
+    <img src="/assets/maps/koeln-atlas/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-cities"><a href="/series/cities/">Cities</a></h2>
+    <p>Streets, parks and water from OpenStreetMap, as a calm minimal plan or a detailed atlas sheet.</p>
+    <a class="seeall" href="/series/cities/">See all 4 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/koeln/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/koeln/poster-480.webp" srcset="/assets/maps/koeln/poster-480.webp 480w, /assets/maps/koeln/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Köln map print" loading="lazy" decoding="async"></div>
   <h3>Köln</h3>
-  <div class="meta"><span>50.94° N, 6.96° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/koeln-atlas/">
+  <div class="meta"><span>50.94° N, 6.96° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/koeln-atlas/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/koeln-atlas/poster-480.webp" srcset="/assets/maps/koeln-atlas/poster-480.webp 480w, /assets/maps/koeln-atlas/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Köln city atlas map print" loading="lazy" decoding="async"></div>
   <h3>Köln city atlas</h3>
-  <div class="meta"><span>50.94° N, 6.96° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/london/">
+  <div class="meta"><span>50.94° N, 6.96° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/london/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/london/poster-480.webp" srcset="/assets/maps/london/poster-480.webp 480w, /assets/maps/london/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="London map print" loading="lazy" decoding="async"></div>
   <h3>London</h3>
-  <div class="meta"><span>51.51° N, 0.10° W</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/london-atlas/">
+  <div class="meta"><span>51.51° N, 0.10° W</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/london-atlas/" data-eds="eu us" data-scope="">
   <div class="frame"><img src="/assets/maps/london-atlas/poster-480.webp" srcset="/assets/maps/london-atlas/poster-480.webp 480w, /assets/maps/london-atlas/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="London city atlas map print" loading="lazy" decoding="async"></div>
   <h3>London city atlas</h3>
-  <div class="meta"><span>51.51° N, 0.11° W</span><span>EU print, US print</span></div>
-</a></div></section><section class="col" id="aero" aria-labelledby="h-aero">
-  <div class="col-head"><h2 id="h-aero">Ærø, the wedding island</h2><p>The Danish island where thousands of couples marry each year, as art prints or personalised wedding maps.</p></div>
-  <div class="grid"><a class="card" href="/maps/aero/">
+  <div class="meta"><span>51.51° N, 0.11° W</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a></div></section><section class="series flip" id="aero" aria-labelledby="h-aero">
+  <a class="series-plate" href="/series/aero/">
+    <img src="/assets/maps/aero-wedding/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-aero"><a href="/series/aero/">Ærø, the wedding island</a></h2>
+    <p>The Danish island where thousands of couples marry each year, as art prints or personalised wedding maps.</p>
+    <a class="seeall" href="/series/aero/">See all 4 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/aero/" data-eds="print" data-scope="aero">
   <div class="frame"><img src="/assets/maps/aero/poster-480.webp" srcset="/assets/maps/aero/poster-480.webp 480w, /assets/maps/aero/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="600" alt="Ærø map print" loading="lazy" decoding="async"></div>
   <h3>Ærø</h3>
-  <div class="meta"><span>54.88° N, 10.37° E</span><span>print</span></div>
-</a><a class="card" href="/maps/aero-folk/">
+  <div class="meta"><span>54.88° N, 10.37° E</span><span class="eds"><i data-ed="print">print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/aero-folk/" data-eds="print" data-scope="aero">
   <div class="frame"><img src="/assets/maps/aero-folk/poster-480.webp" srcset="/assets/maps/aero-folk/poster-480.webp 480w, /assets/maps/aero-folk/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="600" alt="Ærø folk print map print" loading="lazy" decoding="async"></div>
   <h3>Ærø folk print</h3>
-  <div class="meta"><span>54.87° N, 10.36° E</span><span>print</span></div>
-</a><a class="card" href="/maps/aero-wedding/">
+  <div class="meta"><span>54.87° N, 10.36° E</span><span class="eds"><i data-ed="print">print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/aero-wedding/" data-eds="eu us" data-scope="aero">
   <div class="frame"><img src="/assets/maps/aero-wedding/poster-480.webp" srcset="/assets/maps/aero-wedding/poster-480.webp 480w, /assets/maps/aero-wedding/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="600" alt="Ærø wedding map map print" loading="lazy" decoding="async"></div>
   <h3>Ærø wedding map</h3>
-  <div class="meta"><span>54.86° N, 10.38° E</span><span>EU print, US print</span></div>
-</a><a class="card" href="/maps/aero-folk-wedding/">
+  <div class="meta"><span>54.86° N, 10.38° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/aero-folk-wedding/" data-eds="eu us" data-scope="aero">
   <div class="frame"><img src="/assets/maps/aero-folk-wedding/poster-480.webp" srcset="/assets/maps/aero-folk-wedding/poster-480.webp 480w, /assets/maps/aero-folk-wedding/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="600" alt="Ærø folk wedding map map print" loading="lazy" decoding="async"></div>
   <h3>Ærø folk wedding map</h3>
-  <div class="meta"><span>54.85° N, 10.39° E</span><span>EU print, US print</span></div>
+  <div class="meta"><span>54.85° N, 10.39° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i></span><span class="sale"></span></div>
+</a></div></section><section class="series" id="printables" aria-labelledby="h-printables">
+  <a class="series-plate" href="/series/printables/">
+    <img src="/assets/maps/zermatt/detail-1200.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-printables"><a href="/series/printables/">Printable files</a></h2>
+    <p>Instant downloads of our relief maps, to print at home or at a print shop in any size.</p>
+    <a class="seeall" href="/series/printables/">See all 15 in this series</a>
+  </div>
+  <div class="grid strip"><a class="card" href="/maps/zermatt/" data-eds="eu us dl" data-scope="">
+  <div class="frame"><img src="/assets/maps/zermatt/poster-480.webp" srcset="/assets/maps/zermatt/poster-480.webp 480w, /assets/maps/zermatt/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Zermatt map print" loading="lazy" decoding="async"></div>
+  <h3>Zermatt</h3>
+  <div class="meta"><span>45.99° N, 7.76° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/dolomites/" data-eds="eu us dl" data-scope="">
+  <div class="frame"><img src="/assets/maps/dolomites/poster-480.webp" srcset="/assets/maps/dolomites/poster-480.webp 480w, /assets/maps/dolomites/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Dolomites map print" loading="lazy" decoding="async"></div>
+  <h3>Dolomites</h3>
+  <div class="meta"><span>46.52° N, 11.80° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/lake-como/" data-eds="eu us dl" data-scope="">
+  <div class="frame"><img src="/assets/maps/lake-como/poster-480.webp" srcset="/assets/maps/lake-como/poster-480.webp 480w, /assets/maps/lake-como/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Lake Como map print" loading="lazy" decoding="async"></div>
+  <h3 class="w">Lake Como</h3>
+  <div class="meta"><span>45.98° N, 9.26° E</span><span class="eds"><i data-ed="eu">EU print</i><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
+</a><a class="card" href="/maps/grand-canyon/" data-eds="us dl" data-scope="">
+  <div class="frame"><img src="/assets/maps/grand-canyon/poster-480.webp" srcset="/assets/maps/grand-canyon/poster-480.webp 480w, /assets/maps/grand-canyon/poster-960.webp 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="720" alt="Grand Canyon map print" loading="lazy" decoding="async"></div>
+  <h3>Grand Canyon</h3>
+  <div class="meta"><span>36.17° N, 112.10° W</span><span class="eds"><i data-ed="us">US print</i><i data-ed="dl">printable</i></span><span class="sale"></span></div>
 </a></div></section><section class="method" id="method" aria-labelledby="h-method">
   <h2 id="h-method">Real terrain, rendered like sculpture.</h2>
   <div class="cols"><div><h3>Real elevation data</h3><p>Each map starts from satellite and survey elevation models: Copernicus GLO-30 for Europe and Asia, USGS 3DEP for the United States. Rivers, lakes and glaciers come from OpenStreetMap and HydroRIVERS.</p></div><div><h3>Lit like a model</h3><p>The terrain is rendered in Blender with low raking light, so mountains cast real shadows. Colours follow land cover, so forests, rock and snow sit where they are.</p></div><div><h3>Printed near you</h3><p>Orders are printed on demand: European editions by Print Pigeons in Latvia, US editions by a fine-art printer in the USA. You order and pay on Etsy.</p></div></div>
   <p class="flat">These are flat art prints. The 3D look comes from the shading, not from raised paper.</p>
 </section>
-</main>
-<script>
-(()=>{const b=document.querySelector('.index');if(!b)return;const tip=b.querySelector('.tip');
-function show(a){const r=a.querySelector('circle').getBoundingClientRect(),o=b.getBoundingClientRect();
-tip.innerHTML=a.dataset.t+'<small>'+a.dataset.c+'</small>';tip.style.left=(r.left+r.width/2-o.left)+'px';tip.style.top=(r.top-o.top)+'px';tip.classList.add('show');a.classList.add('on')}
-function hide(a){tip.classList.remove('show');a.classList.remove('on')}
-b.querySelectorAll('.pt').forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('mouseleave',()=>hide(a));a.addEventListener('focus',()=>show(a));a.addEventListener('blur',()=>hide(a))});})();
-</script><footer class="foot">
+</main><footer class="foot">
   <span>© 2026 Gaia’s Footprint. Map prints sold through Etsy.</span>
   <nav>
     <a href="/impressum/">Impressum</a>

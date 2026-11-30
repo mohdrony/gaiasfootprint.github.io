@@ -4,6 +4,7 @@ Run from repo root:  python3 _build/build.py   (needs _build/world.json from wor
 import json, os, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog import C
+from offers import OFFERS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://gaiasfootprint.com'
@@ -41,6 +42,15 @@ COLS = [
   'Die dänische Insel, auf der jedes Jahr Tausende Paare heiraten, als Kunstdruck oder personalisierte Hochzeitskarte.'),
 ]
 COLMAP = {c[0]: c for c in COLS}
+LEAD = {'mountains':'dolomites','parks':'grand-canyon','countries':'iceland','rivers':'rhine','cities':'koeln-atlas','aero':'aero-wedding','printables':'zermatt'}
+SERIES = [(k,en,de,den,dde) for k,en,de,den,dde in COLS] + [('printables','Printable files','Druckdateien',
+  'Instant downloads of our relief maps, to print at home or at a print shop in any size.',
+  'Sofort-Downloads unserer Reliefkarten, zum Selbstdrucken oder für den Copyshop, in jeder Größe.')]
+SERMAP = {x[0]: x for x in SERIES}
+def members(key):
+    return [m for m in MAPS if ('dl' in m['ed'] if key == 'printables' else m['col'] == key)]
+def surl(key, lang): return f"/series/{key}/" if lang == 'en' else f"/de/serien/{key}/"
+
 
 T = {
  'en': dict(lang='en', home='/', maps='Maps', method='How they’re made', other='Deutsch', otherlang='de',
@@ -53,7 +63,9 @@ T = {
       ('Lit like a model','The terrain is rendered in Blender with low raking light, so mountains cast real shadows. Colours follow land cover, so forests, rock and snow sit where they are.'),
       ('Printed near you','Orders are printed on demand: European editions by Print Pigeons in Latvia, US editions by a fine-art printer in the USA. You order and pay on Etsy.')],
    flat='These are flat art prints. The 3D look comes from the shading, not from raised paper.',
-   crumbs='All maps', buyh='Buy on Etsy', more='More from this collection',
+   crumbs='All maps', buyh='Buy on Etsy', more='More from this series', seeall='See all {n} in this series', series='Series', shipto='Shipping to', eu='Europe', usa='USA',
+   away=dict(eu='Ships from Latvia. To the USA it takes 2–3 weeks and costs more to ship.', us='Ships from the USA. To Europe it takes longer and import fees may apply.'),
+   foryou='Best for you',
    room='On the wall', detail='Up close',
    ed=dict(eu=('Print, made in Europe','Giclée print from Print Pigeons in Latvia, ships within Europe'),
            us=('Print, made in the USA','Fine-art print, printed and shipped in the USA'),
@@ -74,7 +86,9 @@ T = {
       ('Beleuchtet wie ein Modell','Das Gelände wird in Blender mit flachem Streiflicht gerendert, damit Berge echte Schatten werfen. Die Farben folgen der Landbedeckung: Wald, Fels und Schnee liegen dort, wo sie wirklich sind.'),
       ('Gedruckt in deiner Nähe','Gedruckt wird auf Bestellung: europäische Ausgaben bei Print Pigeons in Lettland, US-Ausgaben bei einer Kunstdruckerei in den USA. Bestellt und bezahlt wird auf Etsy.')],
    flat='Das sind flache Kunstdrucke. Die räumliche Wirkung entsteht durch die Schattierung, nicht durch erhabenes Papier.',
-   crumbs='Alle Karten', buyh='Auf Etsy kaufen', more='Mehr aus dieser Sammlung',
+   crumbs='Alle Karten', buyh='Auf Etsy kaufen', more='Mehr aus dieser Serie', seeall='Alle {n} dieser Serie ansehen', series='Serien', shipto='Versand nach', eu='Europa', usa='USA',
+   away=dict(eu='Versand aus Lettland. In die USA dauert es 2–3 Wochen und kostet mehr Versand.', us='Versand aus den USA. Nach Europa dauert es länger, und es können Einfuhrabgaben anfallen.'),
+   foryou='Passt für dich',
    room='An der Wand', detail='Im Detail',
    ed=dict(eu=('Druck aus Europa','Giclée-Druck von Print Pigeons in Lettland, Versand innerhalb Europas'),
            us=('Druck aus den USA','Kunstdruck, gedruckt und versendet in den USA'),
@@ -155,18 +169,21 @@ def head(lang, title, desc_, path, alt_path, ogimg=None, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 {extra}</head>
 <body>
 <a class="skip" href="#main">{'Skip to content' if lang=='en' else 'Zum Inhalt'}</a>
+<div class="offer" hidden><div class="wrap"><a href="https://www.etsy.com/shop/Gaiasfootprint"></a></div></div>
 <div class="wrap">
 <header class="top">
   <a class="mark" href="{L['home']}">Gaia’s Footprint <span>{'map prints' if lang=='en' else 'Kartendrucke'}</span></a>
   <nav class="nav" aria-label="{'Main' if lang=='en' else 'Hauptmenü'}">
-    <a href="{L['home']}#maps">{L['maps']}</a>
+    <a href="{L['home']}#maps">{L['series']}</a>
     <a href="{L['home']}#method">{L['method']}</a>
     <a href="https://www.etsy.com/shop/Gaiasfootprint">{L['shop']}</a>
     <a href="{alt_path}" hreflang="{L['otherlang']}" lang="{L['otherlang']}">{L['other']}</a>
   </nav>
+  <div class="region" role="group" aria-label="{L['shipto']}"><span>{L['shipto']}</span><button type="button" data-r="eu" aria-pressed="false">{L['eu']}</button><button type="button" data-r="us" aria-pressed="false">{L['usa']}</button></div>
 </header>
 """
 
@@ -189,11 +206,13 @@ def foot(lang):
 def card(m, lang):
     L = T[lang]; w, h = DIMS[m['slug']]
     th = round(480 * h / w)
-    tags = ', '.join(L['tags'][k] for k in ('eu','us','dl','print') if k in m['ed'])
-    return f"""<a class="card" href="{url(m, lang)}">
+    eds = [k for k in ('eu','us','dl','print') if k in m['ed']]
+    tags = ''.join(f'<i data-ed="{k}">{L["tags"][k]}</i>' for k in eds)
+    aero = 'aero' if m['col'] == 'aero' else ''
+    return f"""<a class="card" href="{url(m, lang)}" data-eds="{' '.join(eds)}" data-scope="{aero}">
   <div class="frame"><img src="{img(m,'poster',480)}" srcset="{img(m,'poster',480)} 480w, {img(m,'poster',960)} 960w" sizes="(max-width:520px) 45vw, 15rem" width="480" height="{th}" alt="{E(m['t'][lang])} {'map print' if lang=='en' else 'Kartendruck'}" loading="lazy" decoding="async"></div>
   <h3{wcls(m)}>{E(m['t'][lang])}</h3>
-  <div class="meta"><span>{coord(m)}</span><span>{tags}</span></div>
+  <div class="meta"><span>{coord(m)}</span><span class="eds">{tags}</span><span class="sale"></span></div>
 </a>"""
 
 def worldsvg(lang):
@@ -268,7 +287,7 @@ def mappage(m, lang):
     out = [head(lang, title, d, url(m, lang), url(m, L['otherlang']), img(m, 'poster', 960),
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')]
     out.append(f"""<main id="main">
-<p class="crumbs"><a href="{L['home']}#{m['col']}">{colname}</a></p>
+<p class="crumbs"><a href="{surl(m['col'], lang)}">{colname}</a></p>
 <div class="sheet">
   <div class="plate"><img src="{img(m,'poster',960)}" srcset="{img(m,'poster',960)} 960w, {img(m,'poster',1500)} 1500w" sizes="(max-width:860px) 92vw, 50vw" width="960" height="{round(960*h/w)}" alt="{E(t)} {'map print' if lang=='en' else 'Kartendruck'}"></div>
   <div class="about">
@@ -276,12 +295,14 @@ def mappage(m, lang):
     <p class="sub">{E(SUB_DE.get(s, m['sub']) if lang=='de' else m['sub'])}</p>
     <p class="coord">{coord(m)}</p>
     <p class="desc">{E(d)}</p>
+    <p class="sale-note" data-scope="{'aero' if m['col']=='aero' else ''}"></p>
     <ul class="buy" aria-label="{L['buyh']}">""")
     custom = m['ed'].get('custom')
     for k in ('eu', 'us', 'dl', 'print'):
         if k not in m['ed']: continue
         lab, sm = (L['edc'] if custom and k in ('eu','us') else L['ed'])[k]
-        out.append(f'<li><a href="https://www.etsy.com/listing/{m["ed"][k]}"><b>{lab}</b><small>{sm}</small><span class="go">{L["view"]}</span></a></li>')
+        away = f'<em class="away">{L["away"][k]}</em>' if k in ('eu','us') else ''
+        out.append(f'<li data-ed="{k}"><a href="https://www.etsy.com/listing/{m["ed"][k]}"><b>{lab}<span class="mine">{L["foryou"]}</span></b><small>{sm}</small><span class="go">{L["view"]}</span></a>{away}</li>')
     out.append(f"""</ul>
     <p class="note">{L['flat']}</p>
     <p class="data">{L['data']}: {credits(m)}</p>
@@ -291,7 +312,7 @@ def mappage(m, lang):
   <figure><img src="{img(m,'room',1400)}" alt="{E(t)} {'print framed on a wall' if lang=='en' else 'Druck gerahmt an der Wand'}" loading="lazy" decoding="async"><figcaption>{L['room']}</figcaption></figure>
   <figure><img src="{img(m,'detail',1200)}" alt="{E(t)} {'detail' if lang=='en' else 'Ausschnitt'}" loading="lazy" decoding="async"><figcaption>{L['detail']}</figcaption></figure>
 </div>
-<section class="more"><h2>{L['more']}</h2><div class="grid">""")
+<section class="more"><h2><a href="{surl(m['col'], lang)}">{L['more']}</a></h2><div class="grid">""")
     sib = [x for x in MAPS if x['col'] == m['col'] and x['slug'] != s][:4]
     out += [card(x, lang) for x in sib]
     out.append('</div></section></main>')
@@ -335,5 +356,122 @@ def main():
     write('/sitemap.xml', sm)
     if not ADDRESS: print('WARNING: Impressum has no postal address yet')
     print(f'built {len(MAPS)} maps x 2 languages')
+
+def home(lang):
+    L = T[lang]; other = T[L['otherlang']]['home']
+    n = len(MAPS)
+    title = "Gaia’s Footprint · Shaded relief map prints" if lang == 'en' else "Gaia’s Footprint · Reliefkarten als Kunstdruck"
+    d = L['lede'].format(n=n)
+    out = [head(lang, title, d, L['home'], other)]
+    out.append(f"""<main id="main">
+<section class="hero">
+  <h1>{L['h1']}</h1>
+  <p>{d}</p>
+  <figure class="index" style="margin-left:0;margin-right:0">{worldsvg(lang)}
+    <figcaption class="index-note"><span>{L['idx']}</span><span>{L['idxr']}</span></figcaption>
+  </figure>
+</section>
+<nav class="legend" id="maps" aria-label="{L['series']}">""")
+    for key, en, de, _, _ in SERIES:
+        k = len(members(key))
+        out.append(f'<a href="#{key}"><b>{en if lang=="en" else de}</b><span>{k} {L["prints"] if k!=1 else L["print1"]}</span></a>')
+    out.append('</nav>')
+    for i, (key, en, de, den, dde) in enumerate(SERIES):
+        ms = members(key); lead = next(x for x in MAPS if x['slug'] == LEAD[key])
+        name = en if lang == 'en' else de
+        out.append(f"""<section class="series{' flip' if i % 2 else ''}" id="{key}" aria-labelledby="h-{key}">
+  <a class="series-plate" href="{surl(key, lang)}">
+    <img src="{img(lead,'detail',1200)}" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="series-text">
+    <h2 id="h-{key}"><a href="{surl(key, lang)}">{name}</a></h2>
+    <p>{den if lang=='en' else dde}</p>
+    <a class="seeall" href="{surl(key, lang)}">{L['seeall'].format(n=len(ms))}</a>
+  </div>
+  <div class="grid strip">""")
+        out += [card(m, lang) for m in ms[:4]]
+        out.append('</div></section>')
+    out.append(f"""<section class="method" id="method" aria-labelledby="h-method">
+  <h2 id="h-method">{L['mh']}</h2>
+  <div class="cols">""")
+    for h, p in L['m']:
+        out.append(f'<div><h3>{h}</h3><p>{p}</p></div>')
+    out.append(f"""</div>
+  <p class="flat">{L['flat']}</p>
+</section>
+</main>""")
+    out.append(foot(lang))
+    return ''.join(out)
+
+def seriespage(key, lang):
+    L = T[lang]; _, en, de, den, dde = SERMAP[key]
+    name = en if lang == 'en' else de; d = den if lang == 'en' else dde
+    ms = members(key); lead = next(x for x in MAPS if x['slug'] == LEAD[key])
+    out = [head(lang, f"{name} | Gaia’s Footprint", d, surl(key, lang), surl(key, L['otherlang']), img(lead, 'poster', 960))]
+    out.append(f"""<main id="main">
+<p class="crumbs"><a href="{L['home']}#maps">{L['series']}</a></p>
+<header class="series-head">
+  <div><h1>{name}</h1><p>{d}</p><p class="count">{len(ms)} {L['prints']}</p></div>
+  <img src="{img(lead,'room',1400)}" alt="" decoding="async">
+</header>
+<div class="grid">""")
+    out += [card(m, lang) for m in ms]
+    out.append('</div></main>')
+    out.append(foot(lang))
+    return ''.join(out)
+
+def sitejs():
+    offers = [dict(start=o['start'], end=o['end'], scope=o['scope'], pct=o['pct'], en=o['en'], de=o['de']) for o in OFFERS]
+    return """(()=>{
+const OFFERS=%s;
+const lang=document.documentElement.lang==='de'?'de':'en';
+const now=Date.now();
+const offer=OFFERS.find(o=>now>=Date.parse(o.start)&&now<Date.parse(o.end));
+if(offer){
+  const bar=document.querySelector('.offer');
+  if(bar){bar.querySelector('a').textContent=offer[lang];bar.hidden=false}
+  document.querySelectorAll('.card').forEach(c=>{if(offer.scope==='all'||c.dataset.scope!=='aero'){c.querySelector('.sale').textContent='−'+offer.pct+'%% '+(lang==='de'?'im Angebot':'on sale')}});
+  const n=document.querySelector('.sale-note');
+  if(n&&(offer.scope==='all'||n.dataset.scope!=='aero')){n.textContent=offer[lang];n.classList.add('on')}
+}
+/* region: which edition ships close to the visitor */
+let region=null;
+try{region=localStorage.getItem('gf-region')}catch(e){}
+if(!region){const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');region=tz.startsWith('America/')?'us':tz.startsWith('Europe/')?'eu':null}
+function apply(r){
+  region=r;document.documentElement.dataset.region=r||'';
+  document.querySelectorAll('.region button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===r)));
+  const buy=document.querySelector('.buy');
+  if(buy){
+    const rows=[...buy.children];
+    rows.forEach(li=>li.classList.toggle('is-mine',li.dataset.ed===r));
+    rows.forEach(li=>li.classList.toggle('is-away',!!r&&(li.dataset.ed==='eu'||li.dataset.ed==='us')&&li.dataset.ed!==r&&rows.some(x=>x.dataset.ed===r)));
+    rows.forEach(li=>li.classList.toggle('is-only',!!r&&(li.dataset.ed==='eu'||li.dataset.ed==='us')&&li.dataset.ed!==r&&!rows.some(x=>x.dataset.ed===r)));
+    const mine=rows.find(li=>li.dataset.ed===r); if(mine)buy.prepend(mine);
+  }
+}
+document.querySelectorAll('.region button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('gf-region',b.dataset.r)}catch(e){};apply(b.dataset.r)}));
+apply(region);
+/* locator map tooltips */
+const box=document.querySelector('.index');
+if(box){const tip=box.querySelector('.tip');
+ const show=a=>{const r=a.querySelector('circle').getBoundingClientRect(),o=box.getBoundingClientRect();tip.innerHTML=a.dataset.t+'<small>'+a.dataset.c+'</small>';tip.style.left=(r.left+r.width/2-o.left)+'px';tip.style.top=(r.top-o.top)+'px';tip.classList.add('show');a.classList.add('on')};
+ const hide=a=>{tip.classList.remove('show');a.classList.remove('on')};
+ box.querySelectorAll('.pt').forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('mouseleave',()=>hide(a));a.addEventListener('focus',()=>show(a));a.addEventListener('blur',()=>hide(a))});}
+})();
+""" % json.dumps(offers, ensure_ascii=False)
+
+def main():
+    for lang in ('en', 'de'):
+        write(T[lang]['home'], home(lang))
+        for m in MAPS: write(url(m, lang), mappage(m, lang))
+        for key, *_ in SERIES: write(surl(key, lang), seriespage(key, lang))
+    write('/impressum/', impressum()); write('/datenschutz/', datenschutz())
+    write('/assets/site.js', sitejs())
+    urls = ['/', '/de/'] + [surl(k, l) for k, *_ in SERIES for l in ('en', 'de')] + [url(m, l) for m in MAPS for l in ('en', 'de')] + ['/essentials/', '/impressum/', '/datenschutz/', '/merchant-tools.html']
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n'
+    write('/sitemap.xml', sm)
+    if not ADDRESS: print('WARNING: Impressum has no postal address yet')
+    print(f'built {len(MAPS)} maps, {len(SERIES)} series x 2 languages')
 
 if __name__ == '__main__': main()
