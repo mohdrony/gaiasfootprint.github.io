@@ -28,6 +28,22 @@ function apply(r){
 }
 document.querySelectorAll('.region button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('gf-region',b.dataset.r)}catch(e){};apply(b.dataset.r)}));
 apply(region);
+/* wish form: opens the visitor's mail app; the address is assembled here, not written in the page */
+const f=document.getElementById('wish');
+if(f){
+  const sync=()=>{const w=f.kind.value==='wish';f.querySelectorAll('[data-for=wish]').forEach(e=>e.hidden=!w)};
+  f.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',sync));sync();
+  if(region){const r=f.querySelector('input[name=ship][value='+region+']');if(r)r.checked=true}
+  f.addEventListener('submit',e=>{e.preventDefault();
+    const val=n=>{const el=f.querySelector('input[name='+n+']:checked');return el?el.parentNode.textContent.trim():''};
+    const w=f.kind.value==='wish', place=f.place.value.trim();
+    const lines=[w?(place?f.querySelector('[name=place]').closest('label').firstChild.textContent.trim()+': '+place:''):'',w&&val('style')?val('style'):'',val('ship'),'',f.msg.value.trim(),'',f.name.value.trim()].filter((x,i,a)=>x!==''||(i>0&&a[i-1]!==''));
+    const subj=(w?f.dataset.subj:f.dataset.subjq)+(w&&place?': '+place:'');
+    const to=['info','gaiasfootprint.com'].join(String.fromCharCode(64));
+    f.querySelector('.done pre').textContent=subj+'\n\n'+lines.join('\n');f.querySelector('.done').hidden=false;
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+}
 /* locator map tooltips */
 const box=document.querySelector('.index');
 if(box){const tip=box.querySelector('.tip');

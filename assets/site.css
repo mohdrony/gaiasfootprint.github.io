@@ -29,9 +29,10 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--paper);padding:.5rem .8rem;z-index:9}
 
 /* header */
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1.4rem 0 1.2rem;flex-wrap:wrap}
-.mark{font:600 1.35rem/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
-.mark span{font-weight:400;font-style:italic;color:var(--muted)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.4rem 0 1.2rem;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+.mark img{width:107px;height:auto}
+.mark span{font:400 italic 1.05rem/1 var(--serif);color:var(--muted);padding-left:.9rem;border-left:1px solid var(--rule)}
 .nav{display:flex;gap:1.6rem;font-size:.95rem;flex-wrap:wrap}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover,.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--contour);text-underline-offset:.3em}
@@ -189,3 +190,23 @@ html[data-region=eu] .card .eds i[data-ed=eu],html[data-region=us] .card .eds i[
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .series .strip .card:nth-child(n+3){}
 @media (max-width:520px){.series .strip .card:nth-child(n+3){display:none}}
+
+/* wish form */
+.wish .lede{color:var(--muted);font-size:1.08rem;margin:0 0 2rem}
+.wish form{display:grid;gap:1.5rem}
+.wish fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.wish fieldset[hidden],.wish label[hidden]{display:none}
+.wish legend{font-weight:600;margin-bottom:.55rem;width:100%}
+.wish .opt{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--rule);padding:.45rem .8rem;cursor:pointer;background:var(--paper)}
+.wish .opt:has(input:checked){border-color:var(--ink);background:var(--wall)}
+.wish .opt input{accent-color:var(--water)}
+.wish .field{display:grid;gap:.45rem;font-weight:600}
+.wish input:not([type]),.wish textarea{font:400 1rem/1.5 var(--sans);color:var(--ink);background:#F5F6F2;border:1px solid var(--rule);padding:.65rem .8rem;width:100%}
+.wish input:focus,.wish textarea:focus{outline:2px solid var(--water);outline-offset:1px;border-color:var(--water)}
+.wish button{justify-self:start;font:600 1rem/1 var(--sans);background:var(--ink);color:var(--paper);border:0;padding:.95rem 1.4rem;cursor:pointer}
+.wish button:hover{background:var(--water)}
+.wish .hint{color:var(--muted);font-size:.88rem;margin:-.8rem 0 0}
+.wish .done pre{white-space:pre-wrap;background:var(--wall);padding:1rem;font:400 .92rem/1.5 var(--sans)}
+.wish-cta{margin-top:clamp(3.5rem,8vw,5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:1.6rem 0}
+.wish-cta p{margin:0;font:400 clamp(1.4rem,2.6vw,1.9rem)/1.2 var(--serif)}
+.wish-cta a{font-size:.95rem;text-decoration-color:var(--contour);text-underline-offset:.25em}
