@@ -14,7 +14,7 @@ E = html.escape
 
 # Impressum: § 5 DDG needs a postal address. Fill in before going live.
 OWNER = 'Mohd Robiul Alam'
-ADDRESS = ''          # e.g. 'Musterstraße 1<br>50354 Hürth'
+ADDRESS = 'Ortshofstr. 35<br>50354 Hürth'
 EMAIL = 'info@gaiasfootprint.com'
 
 WATER = {'rivers'} ; WATER_SLUGS = {'lake-como', 'crater-lake'}
