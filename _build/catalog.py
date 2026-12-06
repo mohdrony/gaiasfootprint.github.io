@@ -14,7 +14,7 @@ C = [
  ("crater-lake","craterlake","parks","Crater Lake","Crater Lake","Wizard Island, Oregon",42.94,-122.105,dict(us=4621641143,dl=4622031387)),
  ("rocky-mountain","rocky","parks","Rocky Mountain","Rocky Mountain","Longs Peak, Trail Ridge, Colorado",40.33,-105.68,dict(us=4603397244,dl=4622023471)),
  ("glacier","glacier","parks","Glacier","Glacier","Logan Pass, Montana",48.7,-113.75,dict(us=4603500611,dl=4622031932)),
- ("mount-rainier","rainier","parks","Mount Rainier","Mount Rainier","Tahoma, Cascade Range, Washington",46.853,-121.76,dict(us=4597172370,dl=4622027385)),
+ ("mount-rainier","rainier","parks","Mount Rainier","Mount Rainier","Tahoma, Cascade Range, Washington",46.853,-121.76,dict(eu=4632399360,us=4597172370,dl=4622027385)),
  ("canyonlands","canyonlands","parks","Canyonlands","Canyonlands","Island in the Sky, Utah",38.3,-109.9,dict(us=4621653680,dl=4622033737)),
  ("bryce-canyon","bryce","parks","Bryce Canyon","Bryce Canyon","Bryce Amphitheater, Utah",37.615,-112.175,dict(us=4622341307,dl=4622367289)),
  ("yellowstone","yellowstone","parks","Yellowstone","Yellowstone","Yellowstone Lake, Wyoming",44.52,-110.48,dict(us=4622339795,dl=4622365277)),
@@ -26,6 +26,7 @@ C = [
  ("japan","japan-paper","countries","Japan","Japan","Nippon",37.0,137.0,dict(eu=4594197857,us=4594198773)),
  ("germany","germany-paper","countries","Germany","Deutschland","Deutschland",51.15,10.45,dict(eu=4594316462,us=4594299407)),
  ("british-isles","uk-paper","countries","British Isles","Britische Inseln","Great Britain and Ireland",55.36,-3.6,dict(eu=4594661368,us=4594642645)),
+("ireland","ireland-paper","countries","Ireland","Irland","Éire · The Island of Ireland",53.42,-8.0,dict(eu=4634011867,us=4634011937)),
  # rivers
  ("rhine","basin-rhein-eu","rivers","Rhine","Rhein","From the Alps to the North Sea",50.0,7.6,dict(eu=4595047528,us=4595047394)),
  ("danube","basin-donau-eu","rivers","Danube","Donau","From the Black Forest to the Black Sea",46.5,19.0,dict(eu=4595244779,us=4596551959)),
