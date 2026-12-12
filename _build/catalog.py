@@ -7,9 +7,9 @@ C = [
  ("mosel","mosel","mountains","Mosel Valley","Moseltal","Cochem, Bernkastel, Traben-Trarbach",50.02,7.1,dict(eu=4593703028,us=4593850800)),
  ("mount-fuji","fuji","mountains","Mount Fuji","Fuji","Fujisan and the Five Lakes, Honshu",35.42,138.74,dict(eu=4593703812,us=4594017402)),
  # national parks
- ("grand-canyon","grandcanyon","parks","Grand Canyon","Grand Canyon","Bright Angel, Arizona",36.166,-112.1,dict(us=4621974075,dl=4622370210)),
- ("yosemite","yosemite","parks","Yosemite","Yosemite","Half Dome, El Capitan, Sierra Nevada",37.745,-119.57,dict(us=4597168168,dl=4622034936)),
- ("zion","zion","parks","Zion","Zion","Angels Landing, Utah",37.245,-112.962,dict(us=4622338223,dl=4622368932)),
+ ("grand-canyon","grandcanyon","parks","Grand Canyon","Grand Canyon","Bright Angel, Arizona",36.166,-112.1,dict(eu=4638712988,us=4621974075,dl=4622370210)),
+ ("yosemite","yosemite","parks","Yosemite","Yosemite","Half Dome, El Capitan, Sierra Nevada",37.745,-119.57,dict(eu=4638712882,us=4597168168,dl=4622034936)),
+ ("zion","zion","parks","Zion","Zion","Angels Landing, Utah",37.245,-112.962,dict(eu=4638713076,us=4622338223,dl=4622368932)),
  ("grand-teton","teton","parks","Grand Teton","Grand Teton","Jenny Lake, Wyoming",43.76,-110.79,dict(us=4621646280,dl=4622030255)),
  ("crater-lake","craterlake","parks","Crater Lake","Crater Lake","Wizard Island, Oregon",42.94,-122.105,dict(us=4621641143,dl=4622031387)),
  ("rocky-mountain","rocky","parks","Rocky Mountain","Rocky Mountain","Longs Peak, Trail Ridge, Colorado",40.33,-105.68,dict(us=4603397244,dl=4622023471)),
